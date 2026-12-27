@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nlp. 神经语言程序设计</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Noto Serif SC",serif;background:#14122E;color:#EAE8F5;line-height:2.0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px 80px}
+.hero{padding:44px 0 14px;text-align:center}
+.brain{width:74px;height:74px;margin:0 auto 12px}
+.spot{font-size:.6rem;letter-spacing:.4em;color:#8B84C9;font-family:Courier New,monospace}
+h1{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 0;color:#F3F1FF}
+h1 b{color:#A78BFA}
+.title{font-family:Georgia,"Noto Serif SC",serif;font-style:italic;font-size:.95rem;color:#A78BFA;margin-top:4px}
+.sub{font-size:.74rem;color:#8B84C9}
+.div{width:52px;height:2px;background:linear-gradient(90deg,#A78BFA,#22D3EE);margin:13px auto 0}
+.soul{background:linear-gradient(135deg,#2A265F,#1E1B4B);border:1.5px solid #3B357A;border-radius:20px;padding:18px 20px;margin-top:16px;text-align:center}
+.soul .en{font-family:Georgia,serif;font-style:italic;font-size:1rem;color:#C4B5FD}
+.soul .zh{font-size:.76rem;color:#8B84C9;margin-top:5px}
+.sec{margin-top:26px}
+.sec h2{font-size:1.05rem;font-weight:800;color:#F3F1FF;display:flex;align-items:baseline;gap:10px}
+.sec h2 .n{font-family:Courier New,monospace;font-size:.62rem;color:#A78BFA;letter-spacing:.2em}
+.sec .lead{font-size:.72rem;color:#8B84C9;margin:6px 0 12px}
+/* 预设 */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pcard{background:#2A265F;border:1.5px solid #3B357A;border-radius:16px;padding:13px 14px;cursor:pointer;transition:.2s}
+.pcard .pn{font-size:.58rem;color:#A78BFA;font-family:Courier New,monospace;letter-spacing:.15em}
+.pcard .pt{font-size:.82rem;font-weight:800;margin-top:5px;color:#F3F1FF;line-height:1.7}
+.pcard .pd{display:none;font-size:.7rem;color:#B8B2E8;margin-top:6px;line-height:1.85}
+.pcard.open{background:#34306F;border-color:#A78BFA}
+.pcard.open .pd{display:block}
+.pcard.lit{border-color:#22D3EE}
+.pcard.lit .pn{color:#22D3EE}
+/* VAK */
+.vak{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.vk{border-radius:16px;padding:14px 10px;text-align:center;border:1.5px solid #3B357A;background:#2A265F}
+.vk .bi{font-size:1.5rem}
+.vk .tt{font-size:.78rem;font-weight:800;margin-top:5px}
+.vk .dd{font-size:.6rem;color:#8B84C9;margin-top:3px}
+.vk.v{border-color:#A78BFA}.vk.v .tt{color:#C4B5FD}
+.vk.a{border-color:#22D3EE}.vk.a .tt{color:#7DE7F5}
+.vk.k{border-color:#F472B6}.vk.k .tt{color:#F8A8D0}
+/* 自测 */
+.quiz{background:#2A265F;border:1.5px solid #3B357A;border-radius:18px;padding:16px;margin-top:12px}
+.quiz .qq{font-size:.82rem;font-weight:700;color:#F3F1FF;line-height:1.9}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.quiz .opts button{text-align:left;border:1.5px solid #3B357A;background:#1E1B4B;color:#D8D4F0;font-family:inherit;font-size:.78rem;border-radius:12px;padding:10px 13px;cursor:pointer;line-height:1.7}
+.quiz .opts button.picked{border-color:#22D3EE;background:#26336B;color:#7DE7F5}
+.quiz .prog{font-size:.6rem;color:#8B84C9;margin-top:10px;font-family:Courier New,monospace}
+.res{display:none;background:#1E1B4B;border:1.5px solid #22D3EE;border-radius:16px;padding:14px 16px;margin-top:12px}
+.res.on{display:block}
+.res .rt{font-size:.9rem;font-weight:800;color:#7DE7F5}
+.res .rd{font-size:.72rem;color:#B8B2E8;margin-top:5px;line-height:1.9}
+/* 技术 */
+.tlist .tcard{background:#2A265F;border:1.5px solid #3B357A;border-radius:16px;padding:14px 16px;margin-top:9px;cursor:pointer}
+.tlist .tcard h3{font-size:.86rem;font-weight:800;color:#F3F1FF}
+.tlist .tcard h3 i{font-family:Courier New,monospace;font-style:normal;font-size:.6rem;color:#A78BFA;margin-left:8px}
+.tlist .tcard .td{display:none;font-size:.72rem;color:#B8B2E8;margin-top:7px;line-height:1.95}
+.tlist .tcard.open{border-color:#A78BFA}
+.tlist .tcard.open .td{display:block}
+/* 眼动线索 */
+.eyes{background:#2A265F;border:1.5px solid #3B357A;border-radius:18px;padding:16px;margin-top:12px}
+.eyes .emap{display:flex;justify-content:center}
+.eyes .info{display:none;background:#1E1B4B;border:1.5px solid #A78BFA;border-radius:12px;padding:10px 13px;margin-top:12px;font-size:.72rem;color:#B8B2E8;line-height:1.9}
+.eyes .info.on{display:block}
+.eyes .warn{font-size:.62rem;color:#8B84C9;margin-top:10px;line-height:1.8}
+/* 换框练习 */
+.reframe{background:#2A265F;border:1.5px solid #3B357A;border-radius:18px;padding:16px;margin-top:12px}
+.reframe input{width:100%;font-family:inherit;font-size:16px;border:1.5px solid #3B357A;border-radius:12px;padding:11px 13px;background:#1E1B4B;color:#EAE8F5;outline:none}
+.reframe input:focus{border-color:#22D3EE}
+.reframe .rb{border:none;background:linear-gradient(90deg,#A78BFA,#22D3EE);color:#14122E;font-family:inherit;font-size:.8rem;font-weight:800;border-radius:99px;padding:12px 26px;margin-top:12px;cursor:pointer;width:100%}
+.rfout{display:none;background:#1E1B4B;border:1.5px dashed #A78BFA;border-radius:12px;padding:12px 14px;margin-top:12px}
+.rfout.on{display:block}
+.rfout p{font-size:.78rem;color:#C4B5FD;line-height:1.95;margin-top:5px}
+.rfout p b{color:#7DE7F5}
+/* 金句 */
+.quotes .q{border-left:3px solid #A78BFA;padding:8px 0 8px 14px;margin-top:12px}
+.quotes .q .qe{font-family:Georgia,serif;font-style:italic;font-size:.85rem;color:#C4B5FD}
+.quotes .q .qz{font-size:.74rem;color:#8B84C9;margin-top:3px}
+.quotes .q .qs{font-size:.6rem;color:#655E9E;margin-top:3px;font-family:Courier New,monospace}
+/* 统计+页脚 */
+.foot{text-align:center;padding:24px 0 0;border-top:1.5px solid #3B357A;margin-top:30px}
+.foot p{font-size:.56rem;color:#8B84C9;line-height:2.2}
+.foot .safe{font-size:.6rem;color:#F472B6;line-height:2}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#A78BFA;color:#14122E;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="brain"><svg viewBox="0 0 100 100" width="74" height="74"><g fill="none" stroke="#A78BFA" stroke-width="3"><path d="M50 14 C30 14 20 26 20 40 C14 44 14 56 20 60 C20 74 30 86 50 86 C70 86 80 74 80 60 C86 56 86 44 80 40 C80 26 70 14 50 14 Z" opacity=".9"/><path d="M50 14 L50 86" opacity=".4"/><path d="M50 30 C42 32 38 40 42 46 M50 30 C58 32 62 40 58 46 M42 52 C48 50 54 54 50 60 M58 52 C52 50 46 54 50 60" opacity=".7"/></g><circle cx="50" cy="46" r="4.5" fill="#22D3EE"/><circle cx="38" cy="62" r="3" fill="#A78BFA"/><circle cx="63" cy="62" r="3" fill="#F472B6"/></svg></div>
+  <div class="spot">NEURO-LINGUISTIC PROGRAMMING</div>
+  <h1>nlp<b>.</b> 神经语言程序设计</h1>
+  <div class="title">Rewrite the map, redraw the world. · 改写地图，世界随之改变</div>
+  <div class="sub">神经 · 语言 · 程序 —— 经验有结构，结构可改写</div>
+  <div class="div"></div>
+  <div class="soul"><div class="en">“The map is not the territory.”</div><div class="zh">地图不是疆域 —— 我们活在用自己的经验画的地图上，而地图永远可以重画</div></div>
+ </header>
+
+ <section class="sec">
+  <h2><span class="n">01 / PRESUPPOSITIONS</span>十二条预设</h2>
+  <div class="lead">NLP 的底层假设——不是「真理」，是「有用的信念」。采用它，看世界的方式就会变。点开细读，点亮你的地图。</div>
+  <div class="pgrid" id="pgrid"></div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">02 / VAK</span>三大表象系统</h2>
+  <div class="lead">你如何「想」？用画面（V）、声音（A），还是身体感觉（K）？每个人都有主导通道，认识自己的通道，语言就听懂了。</div>
+  <div class="vak">
+   <div class="vk v"><div class="bi">👁</div><div class="tt">视觉 V</div><div class="dd">画面·图像·想象</div></div>
+   <div class="vk a"><div class="bi">👂</div><div class="tt">听觉 A</div><div class="dd">声音·节奏·对话</div></div>
+   <div class="vk k"><div class="bi">🤲</div><div class="tt">感觉 K</div><div class="dd">触感·情绪·体感</div></div>
+  </div>
+  <div class="quiz" id="quiz"></div>
+  <div class="res" id="res"></div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">03 / TOOLKIT</span>六个核心技术</h2>
+  <div class="lead">NLP 的工具箱——每一条都是一套可练习的程序。点开，看它怎么运作。</div>
+  <div class="tlist" id="tlist"></div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">04 / EYES</span>眼动线索图</h2>
+  <div class="lead">NLP 最经典的观察假说：眼球的方向，暗示你此刻用的是哪条通道。点象限看解释。</div>
+  <div class="eyes">
+   <div class="emap" id="emap"></div>
+   <div class="info" id="einfo">👆 点击图中任一方向</div>
+   <div class="warn">⚠ 这是 NLP 的经典观察工具，科学界对它的可靠性尚有争议，个体差异很大——把它当「观察练习」，不要当「读心术」。</div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">05 / REFRAME</span>换框练习器</h2>
+  <div class="lead">写下那句「我做不到……」，换框法会把它改写成三条不同的路径。</div>
+  <div class="reframe">
+   <input id="rfin" placeholder="比如：我做不到早睡">
+   <button class="rb" onclick="doReframe()">换一个框 →</button>
+   <div class="rfout" id="rfout"></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <h2><span class="n">06 / QUOTES</span>来源与金句</h2>
+  <div class="quotes">
+   <div class="q"><div class="qe">“The map is not the territory.”</div><div class="qz">地图不是疆域。</div><div class="qs">— Alfred Korzybski, 1931 · NLP 承其衣钵</div></div>
+   <div class="q"><div class="qe">“There is no failure, only feedback.”</div><div class="qz">没有失败，只有反馈。</div><div class="qs">— NLP 基础预设</div></div>
+   <div class="q"><div class="qe">“The meaning of communication is the response you get.”</div><div class="qz">沟通的意义，在于你得到的回应。</div><div class="qs">— NLP 基础预设</div></div>
+   <div class="q"><div class="qe">“You are already perfect — the question is what else you can do.”</div><div class="qz">你已经是完整的，问题是你还能做什么。</div><div class="qs">— NLP 工作坊常见表达 · 精神出自 Bandler</div></div>
+  </div>
+ </section>
+
+ <div class="foot">
+  <p>NLP 起源于 1970 年代加州大学圣克鲁兹分校 · Richard Bandler 与 John Grinder<br>研究 Perls · Satir · Erickson 三位治疗大师的语言模式而创立<br>nlp. 自助学习站 · 概念为公开学科知识 · 数据保存在本机</p>
+  <p class="safe">💡 NLP 是自我成长工具，不能替代心理咨询或治疗——若长期困扰，请寻求专业帮助。</p>
+ </div>
+</div>
+<div id="toast"></div>
+<script>
+var KEY='nlp_v1';var D={};
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(!D.pre)D.pre={};if(!D.quiz)D.quiz={};
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1700)}
+/* 12 预设 */
+var PRE=[
+['地图不是疆域','我们对世界的认知是「模型」，不是世界本身。既然地图是人画的，就可以重画。'],
+['心身一体','念头影响身体，身体影响念头——深呼吸改变的不只是肺。'],
+['每个行为背后都有积极意图','包括那些「坏习惯」——它们都曾是你某次解决问题的方式。'],
+['没有失败，只有反馈','结果不理想？那是数据，不是判决。调整程序，再跑一次。'],
+['人们拥有一切所需资源','或能创造它们——你缺的往往不是能力，是调用方式。'],
+['沟通的意义在于得到的回应','你说了什么是你的事，对方收到什么才是沟通的结果。'],
+['人在当下做出最好的选择','用当时拥有的资源、信息和状态——事后聪明不算数。'],
+['行为≠自我','你的行为可以调整，但你这个人永远比任何一次行为更大。'],
+['最灵活的部分最能影响全局','僵化的系统被环境淘汰，能变的人掌握主动权。'],
+['没有抗拒，只有反馈','对方「抗拒」你，其实是在向你反馈：换个方式讲。'],
+['你随时都在沟通','沉默、姿势、语气都在说话——问题只在于你是否知道自己在说什么。'],
+['体验有结构','再混乱的体验也有内在程序——找到结构，就能改写它。'],
+];
+function renderPre(){
+ $('pgrid').innerHTML=PRE.map(function(p,i){
+  var lit=D.pre[i]?' lit':'',op=D.pre[i]?' open':'';
+  return '<div class="pcard'+lit+op+'" data-i="'+i+'"><div class="pn">N°'+String(i+1).padStart(2,'0')+(D.pre[i]?' · LIT':'')+'</div><div class="pt">'+p[0]+'</div><div class="pd">'+p[1]+'</div></div>';
+ }).join('');
+ document.querySelectorAll('.pcard').forEach(function(c){
+  c.onclick=function(){
+   var i=+c.getAttribute('data-i');
+   c.classList.toggle('open');
+   D.pre[i]=c.classList.contains('open');
+   if(D.pre[i]){c.classList.add('lit');c.querySelector('.pn').textContent='N°'+String(i+1).padStart(2,'0')+' · LIT';toast(PRE[i][0]+' · 已点亮')}
+   else{c.classList.remove('lit');c.querySelector('.pn').textContent='N°'+String(i+1).padStart(2,'0')}
+   save();
+   var n=Object.keys(D.pre).filter(function(k){return D.pre[k]}).length;
+   if(n===12)setTimeout(function(){toast('🧠 十二条全部点亮 · 你已经拿到 NLP 的底层操作系统')},400);
+  };
+ });
+}
+/* VAK 自测 */
+var QZ=[
+['回忆你最舒服的一次度假——最先冒出来的是什么？',[['那个地方的画面，像照片一样','V'],['海浪声或者笑声','A'],['阳光的温度，脚踩沙滩的感觉','K']]],
+['学一样新东西时，你更容易：',[['看示范、看图表','V'],['听讲解、跟着念','A'],['上手试、靠手感','K']]],
+['别人安慰你时，最管用的是：',[['发你一张鼓励的图','V'],['说一句恰到好处的话','A'],['一个用力的拥抱','K']]],
+['你形容「不错的一天」，会说：',[['「看起来特别美」','V'],['「听起来太顺了」','A'],['「感觉太舒服了」','K']]],
+['紧张的时候，你先注意到：',[['脑子里画面变得混乱','V'],['自己说话变快、声音变紧','A'],['胃缩、肩膀硬','K']]],
+];
+var qIdx=0;
+function renderQuiz(){
+ if(qIdx>=QZ.length){paintRes();return}
+ var q=QZ[qIdx];
+ $('quiz').innerHTML='<div class="qq">'+q[0]+'</div><div class="opts">'+q[1].map(function(o,j){
+  var picked=D.quiz['q'+qIdx]===j?' picked':'';
+  return '<button data-j="'+j+'" class="'+picked+'">'+o[0]+'</button>';
+ }).join('')+'</div><div class="prog">Q'+(qIdx+1)+' / '+QZ.length+' · 你的通道测试</div>';
+ document.querySelectorAll('#quiz .opts button').forEach(function(b){
+  b.onclick=function(){
+   D.quiz['q'+qIdx]=+b.getAttribute('data-j');save();
+   qIdx++;renderQuiz();
+  };
+ });
+}
+function paintRes(){
+ var c={V:0,A:0,K:0};
+ for(var k in D.quiz){c[QZ[+k.slice(1)][1][D.quiz[k]][1]]++}
+ var best=['V','A','K'].sort(function(a,b){return c[b]-c[a]})[0];
+ var MAP={
+  V:['👁 你是视觉型','你用画面思考——图表、演示、想象力是你最顺的通道。给自己「看见目标」（愿景板、清单打勾）比任何道理都有用。'],
+  A:['👂 你是听觉型','你用声音思考——把计划「说给自己听」、用肯定语朗读、把知识讲一遍，是你的高效学习程序。'],
+  K:['🤲 你是感觉型','你用身体思考——动手做、实际体验、情绪的诚实信号是你的导航仪。别只「想清楚」，要「做起来」。']
+ };
+ $('res').innerHTML='<div class="rt">'+MAP[best][0]+'</div><div class="rd">'+MAP[best][1]+'<br>（V:'+c.V+' · A:'+c.A+' · K:'+c.K+'）</div>';
+ $('res').classList.add('on');
+ $('quiz').innerHTML='<div class="qq">✓ 测完了 · 想重测？</div><div class="opts"><button onclick="resetQuiz()">重新测一遍</button></div>';
+}
+function resetQuiz(){D.quiz={};qIdx=0;save();$('res').classList.remove('on');renderQuiz()}
+/* 六技术 */
+var TOOLS=[
+['锚定','Anchoring','把一个好状态「绑定」到一个动作上：回想最有底气的时刻，在感觉最强时握紧拳头——重复几次，之后一握拳，状态就能被调回来。这是 NLP 传播最广的工具。'],
+['换框法','Reframing','同一个事实，换一个框架，意义就变：「我失败了」→「我排除了一个不行的方案」。换框不是自欺，是把注意力从死路移到岔路。'],
+['模仿','Modeling','NLP 的起源方法：找到把某件事做得极好的人，拆解他「怎么做到」（信念→状态→步骤→语言），然后照程序跑一遍。卓越是可以复制的结构。'],
+['次感元','Submodalities','同一幅记忆，调大调亮拉近就更鲜活，调小调暗推远就变淡——记忆有旋钮。给不愉快画面的默认设置改一改，它是可以被「调音」的。'],
+['抽离与结合','Dissociation / Association','结合=在画面里亲历，抽离=像看电影一样看着自己。练习：把不愉快记忆调成「黑白电影、远处屏幕」，你会惊讶于情绪的变化。'],
+['精确语言','Meta Model','语言会删减、扭曲、泛化：「所有人都这样」「我永远不行」「他让我生气」——用精确提问把删掉的信息找回来：「所有人？永远？他怎么『让』的？」'],
+];
+function renderTools(){
+ $('tlist').innerHTML=TOOLS.map(function(t,i){
+  return '<div class="tcard" data-i="'+i+'"><h3>'+t[0]+'<i>'+t[1]+'</i></h3><div class="td">'+t[2]+'</div></div>';
+ }).join('');
+ document.querySelectorAll('.tcard').forEach(function(c){
+  c.onclick=function(){c.classList.toggle('open')};
+ });
+}
+/* 眼动线索图 */
+var EYE=[
+{x:26,y:30,d:'r',t:'右上 · 视觉建构',s:'眼球向右上方——正在「想象画面」：没见过的东西、拼出来的图景。对视觉型的人，这里最常亮。'},
+{x:74,y:30,d:'l',t:'左上 · 视觉回忆',s:'眼球向左上方——正在「调取画面」：回忆见过的场景、翻看脑中相册。'},
+{x:26,y:56,d:'r',t:'右中 · 听觉建构',s:'眼球向右水平——正在「想声音」：构思要说的话、编新的旋律或句子。'},
+{x:74,y:56,d:'l',t:'左中 · 听觉回忆',s:'眼球向左水平——正在「回忆声音」：昨天的话、一首歌的调子。'},
+{x:26,y:78,d:'r',t:'右下 · 感觉+内语',s:'眼球向右下方——正在「感觉」：调取身体感受、情绪、温度。'},
+{x:74,y:78,d:'l',t:'左下 · 内心对话',s:'眼球向左下方——正在「跟自己说话」：自我对话、默念、盘算。'},
+];
+function renderEyes(){
+ $('emap').innerHTML='<svg viewBox="0 0 100 100" width="240" height="240" style="max-width:100%"><rect x="8" y="8" width="84" height="84" rx="42" fill="#1E1B4B" stroke="#3B357A" stroke-width="2"/><circle cx="50" cy="50" r="13" fill="none" stroke="#8B84C9" stroke-width="2.5"/><circle cx="50" cy="50" r="4" fill="#A78BFA"/>'+EYE.map(function(e,i){
+  return '<circle data-i="'+i+'" cx="'+e.x+'" cy="'+e.y+'" r="11" fill="none" stroke="#22D3EE" stroke-width="1.6" opacity=".85" style="cursor:pointer"/><circle data-i="'+i+'" cx="'+e.x+'" cy="'+e.y+'" r="3" fill="#22D3EE" opacity=".9" style="cursor:pointer"/><text data-i="'+i+'" x="'+e.x+'" y="'+(e.y-14)+'" text-anchor="middle" font-size="7" fill="#8B84C9" style="cursor:pointer">'+e.t.split(' · ')[0]+'</text>';
+ }).join('')+'</svg>';
+ document.querySelectorAll('#emap [data-i]').forEach(function(el){
+  el.onclick=function(){
+   var e=EYE[+el.getAttribute('data-i')];
+   $('einfo').innerHTML='<b style="color:#7DE7F5">'+e.t+'</b><br>'+e.s;
+   $('einfo').classList.add('on');
+  };
+ });
+}
+/* 换框练习 */
+var RF=[
+function(x){return '把「我做不到 '+x+'」改成：<b>「到目前为止，我还没找到 '+x+' 的方法。」</b>——从「能力判决」换成「过程陈述」。做不到是结果，不是身份。'},
+function(x){return '换个框架问：<b>「如果我最崇拜的人要学 '+x+'，他会怎么开始第一步？」</b>——你会立刻给出他而不是你的宽容和方法。'},
+function(x){return '再换一层：<b>「我『做不到』 '+x+'」这句话保护了我什么？</b>——每个行为背后都有积极意图：也许它帮你避开了某种压力。看见意图，才能换更好的程序。'},
+];
+function doReframe(){
+ var v=$('rfin').value.trim().replace(/^我做不到/,'').trim();
+ if(!v){toast('先写下那句「我做不到……」');return}
+ var h=dhash(v);
+ $('rfout').innerHTML=RF.map(function(f){return '<p>'+f(v)+'</p>'}).join('');
+ $('rfout').classList.add('on');
+ toast('三个框，任选一个先试试');
+}
+function dhash(k){var h=0;for(var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))>>>0}return h}
+renderPre();renderQuiz();renderTools();renderEyes();
+</script>
+</body>
+</html>
